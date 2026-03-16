@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+</head>
+<body>
+    <h1>Weather Dashboard</h1>
+    <div id="weather"></div>
+
+    <script>
+        const apiKey = 'YOUR_API_KEY'; // Replace with your actual API key
+        const weatherDiv = document.getElementById('weather');
+
+        function fetchWeather(city) {
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`)
+                .then(response => response.json())
+                .then(data => showWeather(data))
+                .catch(error => console.error('Error:', error));
+        }
+
+        function showWeather(data) {
+            if (data.cod === 200) {
+                const temperature = data.main.temp;
+                const description = data.weather[0].description;
+                weatherDiv.innerHTML = `<p>Temperature: ${temperature} °C</p><p>Description: ${description}</p>`;
+            } else {
+                weatherDiv.innerHTML = `<p>Error: ${data.message}</p>`;
+            }
+        }
+
+        // Fetch weather data for a default city
+        fetchWeather('New York');
+    </script>
+</body>
+</html>
